@@ -12,6 +12,7 @@
 
 body {
     margin: 0; /* Quita el margen que el navegador añade por defecto. */
+    background-color: #eaf5ff; /* Cambia el fondo blanco de la página por azul muy claro. */
     color: rgb(40, 48, 56); /* Define el color principal con el formato RGB. */
     font-family: "Nunito Sans", Arial, sans-serif; /* Usa Google Fonts y una alternativa local. */
     line-height: 1.5; /* Mejora la legibilidad del texto. */
@@ -20,9 +21,10 @@ body {
 }
 header {
     background-color: #0876d1; /* Pinta el fondo del encabezado de azul. */
-    color: #222; /* Define el color oscuro del texto del encabezado. */
+    color: white; /* Contrasta el texto claro con el fondo azul del encabezado. */
     text-align: center; /* Centra el contenido del encabezado. */
     padding: 14px; /* Añade espacio interior alrededor del encabezado. */
+    box-shadow: 0 3px 8px rgba(0, 60, 110, .2); /* Añade una sombra suave bajo el encabezado. */
 }
 header h1 {
     margin: 0; /* Elimina el margen predeterminado del título. */
@@ -38,9 +40,13 @@ nav a {
     font-size: 14px; /* Define el tamaño del texto de los enlaces. */
     text-decoration: none; /* Quita el subrayado inicial de los enlaces. */
     margin: 0 8px; /* Separa horizontalmente los enlaces. */
+    display: inline-block; /* Permite dar espacio interior a cada enlace. */
+    padding: .45em .7em; /* Separa el texto del borde de cada enlace. */
+    border-radius: 6px; /* Redondea las esquinas de los enlaces del menú. */
 }
 nav a:hover {
-    color: oklch(96% .03 90); /* Cambia el color del enlace al pasar el cursor. */
+    color: white; /* Mantiene el texto blanco al pasar el cursor. */
+    background-color: #0876d1; /* Resalta el enlace del menú con azul claro. */
     text-decoration: none; /* Mantiene el menú sin subrayado al interactuar. */
 }
 section {
@@ -103,6 +109,7 @@ body.horario-restaurante tbody td:nth-of-type(3) {
 table {
     margin: 0 auto; /* Centra la tabla horizontalmente y quita margen vertical. */
     border-collapse: collapse; /* Une los bordes contiguos de la tabla. */
+    box-shadow: 0 3px 10px rgba(0, 60, 110, .12); /* Da profundidad a las tablas. */
 }
 th,
 td {
@@ -112,6 +119,7 @@ td {
 img {
     max-width: 100%; /* Limita el ancho de la imagen al de su contenedor. */
     height: auto; /* Conserva la proporción original de la imagen. */
+    border-radius: 10px; /* Redondea ligeramente las esquinas de las imágenes. */
 }
 .portada-imagen {
     display: block; /* Hace que la imagen se comporte como un bloque. */
@@ -125,12 +133,16 @@ main {
     margin: 0 auto; /* Centra el área principal horizontalmente. */
     padding: 28px 20px; /* Añade espacio alrededor del contenido principal. */
     border: 1px solid rgb(217, 229, 239); /* Completa el modelo de caja del contenedor principal. */
+    background-color: #f5faff; /* Da al contenido principal un tono azul muy suave. */
+    border-radius: 14px; /* Redondea las esquinas del contenido principal. */
+    box-shadow: 0 5px 16px rgba(0, 60, 110, .12); /* Separa visualmente el contenido del fondo. */
 }
 form,
 main > ul {
     background-color: #dcefff; /* Pinta el fondo de azul claro. */
     border: 1px solid #91c7ed; /* Dibuja un borde azul claro. */
     border-radius: 8px; /* Redondea las esquinas del bloque. */
+    box-shadow: 0 3px 10px rgba(0, 60, 110, .1); /* Añade una sombra ligera a los paneles. */
 }
 form {
     box-sizing: border-box; /* Incluye borde y relleno dentro del ancho calculado. */
@@ -143,6 +155,7 @@ form fieldset {
     padding: 16px; /* Añade espacio interior al grupo. */
     border: 1px solid #91c7ed; /* Dibuja un borde azul claro alrededor del grupo. */
     border-radius: 6px; /* Redondea las esquinas del grupo. */
+    background-color: #f5faff; /* Da un fondo azul muy claro a cada grupo del formulario. */
 }
 form legend {
     padding: 0 8px; /* Separa el título del borde del grupo. */
@@ -175,6 +188,7 @@ form button {
     color: white; /* Muestra el texto del botón en blanco. */
     font: inherit; /* Usa la fuente del formulario. */
     cursor: pointer; /* Muestra el cursor de selección al pasar por encima. */
+    transition: background-color .2s ease; /* Hace más suave el cambio de color del botón. */
 }
 form button:hover {
     background-color: #00559b; /* Cambia el fondo a azul oscuro. */
@@ -236,3 +250,21 @@ body.horario-restaurante aside {
     margin: 24px auto; /* La centra y añade espacio vertical. */
     text-align: center; /* Centra el contenido de la publicidad. */
 }
+a { /* Da el mismo estilo básico a los enlaces de todas las páginas. */
+    color: #00559b; /* Muestra los enlaces de contenido en azul oscuro. */
+    text-decoration: none; /* Quita el subrayado de los enlaces. */
+} /* Termina el estilo general de los enlaces. */
+a:hover, /* Aplica el estilo cuando el cursor pasa sobre un enlace. */
+a:focus-visible { /* Aplica el mismo estilo al navegar con el teclado. */
+    color: #0876d1; /* Aclara el enlace cuando se interactúa con él. */
+    text-decoration: none; /* Mantiene el enlace sin subrayado. */
+} /* Termina el estilo de interacción de los enlaces. */
+nav a:focus-visible { /* Conserva el contraste del enlace enfocado en el menú oscuro. */
+    color: white; /* Mantiene el texto del menú en blanco. */
+    background-color: #0876d1; /* Resalta el enlace enfocado con el azul superior. */
+    outline-color: white; /* Dibuja el borde del foco en blanco sobre el menú azul. */
+} /* Termina el estilo del foco en el menú. */
+a:focus-visible { /* Hace visible el foco para quienes navegan con el teclado. */
+    outline: 2px solid #00559b; /* Dibuja un borde azul alrededor del enlace enfocado. */
+    outline-offset: 2px; /* Separa el borde de foco del enlace. */
+} /* Termina el borde de foco de los enlaces. */
